@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zulfa Fikri Fazzaldy — Resume</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --olive: #808000;
+      --olive-2: #A5AA68;
+      --bg: #F8F8F8;
+      --card-bg: #ffffff;
+      --text: #333333;
+      --muted: #6b6b6b;
+      --shadow-lg: 0 18px 50px rgba(128,128,0,0.06);
+      --shadow-sm: 0 6px 18px rgba(0,0,0,0.06);
+      --glass: rgba(128,128,0,0.06);
+      --transition: 350ms cubic-bezier(.2,.9,.2,1);
+      --radius: 12px;
+    }
+
+    /* Reset & base */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg), #fbfbfb);
+      color: var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:24px;
+    }
+
+    /* Container */
+    .wrap{
+      max-width:1100px;
+      margin:0 auto;
+    }
+
+    .resume{
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:28px;
+      background:transparent;
+    }
+    @media (max-width:920px){
+      .resume{grid-template-columns: 1fr; gap:18px}
+    }
+
+    /* Left (profile) */
+    .side{
+      background: linear-gradient(180deg, rgba(165,170,104,0.03), rgba(128,128,0,0.01));
+      padding:28px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(128,128,0,0.06);
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      min-height: 420px;
+      box-shadow: var(--shadow-sm);
+      transform: translateZ(0);
+    }
+
+    .profile-head{
+      display:flex; gap:16px; align-items:center;
+    }
+    .avatar{
+      width:86px; height:86px;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--olive),var(--olive-2));
+      color:white;
+      display:flex; align-items:center; justify-content:center;
+      font-weight:700; font-size:28px; box-shadow:0 6px 18px rgba(0,0,0,0.08);
+      flex-shrink:0;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .avatar:hover{ transform: translateY(-4px) scale(1.03); box-shadow: var(--shadow-lg); }
+
+    .name{
+      font-size:1.45rem; font-weight:700; color:var(--olive);
+      margin:0 0 4px 0;
+    }
+    .subtitle{ font-size:0.95rem; color:var(--muted); margin:0; }
+
+    /* Card base */
+    .card{
+      background: var(--card-bg);
+      border-radius:10px;
+      padding:14px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(0,0,0,0.03);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .card:hover{ transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+
+    .section-title{
+      display:flex; align-items:center; gap:12px;
+      margin-bottom:10px; color:var(--olive); font-weight:600;
+    }
+    .section-title .bar{ width:36px; height:4px; border-radius:6px; background:linear-gradient(90deg,var(--olive),var(--olive-2)); }
+
+    .contact-list{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px }
+    .contact-list a{ color:var(--olive); text-decoration:none; transition: all var(--transition); border-radius:6px; padding:4px 6px; display:inline-block; }
+    .contact-list a:hover{ background: rgba(128,128,0,0.12); transform:scale(1.02) }
+
+    .muted{ color:var(--muted); font-size:0.98rem }
+
+    /* Right (content) */
+    .content{
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    .section{
+      background: var(--card-bg);
+      border-radius:10px;
+      padding:18px 20px;
+      box-shadow: var(--shadow-sm);
+      position:relative;
+      overflow:visible;
+      transform-origin: left center;
+      border: 1px solid rgba(0,0,0,0.03);
+    }
+
+    /* Hover lift & subtle tilt */
+    .section:hover{ transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .project:hover, .edu-item:hover{ transform: translateY(-8px) rotate(-0.4deg); box-shadow: 0 20px 50px rgba(0,0,0,0.08); }
+
+    .about p{ margin:0; color:var(--text) }
+
+    .edu{ display:flex; flex-direction:column; gap:12px; }
+    .edu-item{
+      padding:12px; border-radius:8px; background: linear-gradient(180deg, rgba(128,128,0,0.02), rgba(165,170,104,0.02));
+      border-left:4px solid var(--olive-2);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .edu-item .major{ font-weight:600; color:var(--text) }
+    .edu-item .univ{ color:var(--muted); font-size:0.98rem }
+
+    /* Skills */
+    .skills{ display:flex; flex-direction:column; gap:14px }
+    .skill{ display:flex; flex-direction:column; gap:8px; }
+    .skill-row{ display:flex; justify-content:space-between; align-items:center; font-weight:600 }
+    .skill-row .percent{ color:var(--olive); font-weight:700; font-size:0.96rem }
+
+    .progress{
+      width:100%;
+      height:14px;
+      background:#EEEECF;
+      border-radius:10px;
+      overflow:hidden;
+      box-shadow:0 3px 8px rgba(128,128,0,0.06);
+    }
+    .progress .bar{
+      height:100%;
+      width:0;
+      background: linear-gradient(90deg, var(--olive), var(--olive-2));
+      border-radius:10px 0 0 10px;
+      transition: width 1.6s cubic-bezier(.2,.9,.2,1);
+      box-shadow: 0 3px 12px rgba(128,128,0,0.08);
+    }
+
+    /* Projects */
+    .projects{ display:grid; gap:12px }
+    .project{
+      padding:12px;
+      border-radius:8px;
+      background: linear-gradient(180deg, #fff, rgba(165,170,104,0.02));
+      border-left:4px solid var(--olive);
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+    .project .name{ font-weight:700; color:var(--text) }
+    .project .meta{ font-size:0.95rem; color:var(--muted) }
+
+    .project:hover{ background: linear-gradient(180deg, #fff, rgba(128,128,0,0.04)); }
+
+    /* CTA floating toolbar */
+    .fab {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      display:flex;
+      gap:10px;
+      z-index:1200;
+    }
+    .fab .circle{
+      width:52px; height:52px; border-radius:50%;
+      background: linear-gradient(180deg,var(--olive),var(--olive-2));
+      color:white; display:flex; align-items:center; justify-content:center;
+      box-shadow: 0 12px 30px rgba(128,128,0,0.18);
+      cursor:pointer; transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .fab .circle:hover{ transform: translateY(-6px) scale(1.02); box-shadow: 0 18px 40px rgba(128,128,0,0.28); }
+
+    /* Print-friendly */
+    @media print{
+      body{ padding:0; }
+      .fab { display:none; }
+      .resume{ grid-template-columns: 1fr; }
+      .side{ border:none; box-shadow:none; }
+      .section{ box-shadow:none; border:none; }
+    }
+
+    /* Reduced motion preference */
+    @media (prefers-reduced-motion: reduce){
+      .avatar, .card, .section, .project, .edu-item, .progress .bar { transition: none !important; animation: none !important; transform: none !important; }
+    }
+
+    /* Keyframes for entrance */
+    .hidden { opacity:0; transform: translateY(20px) scale(.995); }
+    .visible { opacity:1; transform: none; transition: opacity 560ms var(--transition), transform 560ms var(--transition); }
+
+    /* Subtle underline animation for name */
+    .name-underline {
+      height:6px; border-radius:6px; margin-top:8px; width:0;
+      background: linear-gradient(90deg,var(--olive),var(--olive-2));
+      transition: width 800ms cubic-bezier(.2,.9,.2,1);
+    }
+    .name.revealed + .name-underline { width:88px; }
+
+    /* Small helpers */
+    .small { font-size:0.95rem; color:var(--muted) }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="resume" role="document" aria-label="Resume Zulfa Fikri Fazzaldy">
+      <!-- LEFT: Profile / Contact -->
+      <aside class="side" aria-labelledby="profile-heading">
+        <div class="profile-head">
+          <div class="avatar" aria-hidden="true">ZF</div>
+          <div>
+            <h1 id="profile-heading" class="name">Zulfa Fikri Fazzaldy</h1>
+            <div class="name-underline" aria-hidden="true"></div>
+            <p class="subtitle">Mahasiswa Sistem Informasi<br><span class="small">Web Developer Enthusiast</span></p>
+          </div>
+        </div>
+
+        <div class="card section hidden" data-delay="120" id="profile-card">
+          <div class="section-title"><div class="bar" aria-hidden="true"></div>Profil Singkat</div>
+          <div class="small">
+            Mahasiswa Sistem Informasi di Universitas Komputama dengan fokus pada integrasi sistem, pemodelan basis data, dan pengembangan front-end interaktif. Praktik menulis kode bersih, kolaborasi tim, dan perancangan antarmuka pengguna.
+          </div>
+        </div>
+
+        <nav class="card section hidden" aria-label="Kontak" data-delay="220" id="contact-card">
+          <div class="section-title"><div class="bar" aria-hidden="true"></div>Kontak</div>
+          <ul class="contact-list">
+            <li><strong class="small">Alamat:</strong> <span class="small" style="margin-left:6px">Universitas Komputama, Jakarta</span></li>
+            <li><strong class="small">Email:</strong> <a href="mailto:fikrifazzaldy@email.com">fikrifazzaldy@email.com</a></li>
+            <li><strong class="small">LinkedIn:</strong> <a href="https://linkedin.com/in/zulfa-fikri-fazzaldy" target="_blank" rel="noopener">linkedin.com/in/zulfa-fikri-fazzaldy</a></li>
+            <li><strong class="small">GitHub:</strong> <a href="https://github.com/zulfa-fikri-fazzaldy" target="_blank" rel="noopener">github.com/zulfa-fikri-fazzaldy</a></li>
+          </ul>
+        </nav>
+
+        <div class="card section hidden" data-delay="320" aria-hidden="false" id="links-card">
+          <div class="section-title"><div class="bar" aria-hidden="true"></div>Tautan Cepat</div>
+          <div style="display:flex; gap:10px;">
+            <a class="card btn" href="#education">Pendidikan</a>
+            <a class="card btn" href="#skills">Keterampilan</a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT: Content -->
+      <main class="content" role="main">
+        <!-- Header / About -->
+        <section id="about" class="section hidden" data-delay="80" aria-labelledby="about-title">
+          <div id="about-title" class="section-title"><div class="bar" aria-hidden="true"></div>Tentang Saya</div>
+          <div class="about small">
+            Saya adalah mahasiswa Sistem Informasi di Universitas Komputama yang memiliki minat kuat pada integrasi sistem dan pengembangan web. Fokus saya berada pada front-end (HTML5, CSS3, JavaScript/ES6+) dengan perhatian khusus pada pengalaman pengguna, arsitektur antarmuka yang bersih, dan praktik pengkodean yang baik. Saya tertarik menggabungkan solusi back-end dan database agar aplikasi berjalan terintegrasi dan scalable.
+          </div>
+        </section>
+
+        <!-- Education -->
+        <section id="education" class="section hidden" data-delay="160" aria-labelledby="education-title">
+          <div id="education-title" class="section-title"><div class="bar" aria-hidden="true"></div>Pendidikan</div>
+
+          <div class="edu">
+            <div class="edu-item" role="article">
+              <div class="major">S1 Sistem Informasi</div>
+              <div class="univ">Universitas Komputama — <span class="small">2022 – Sekarang</span></div>
+              <ul>
+                <li>Fokus studi: Integrasi Sistem Informasi, Pemodelan Basis Data, Rekayasa Perangkat Lunak.</li>
+                <li>Mata kuliah penting: Basis Data, Arsitektur Sistem, Pengembangan Web, Manajemen Proyek TI.</li>
+                <li>Aktif dalam proyek kolaboratif: portal kampus & aplikasi manajemen event.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills" class="section hidden" data-delay="240" aria-labelledby="skills-title">
+          <div id="skills-title" class="section-title"><div class="bar" aria-hidden="true"></div>Keterampilan Teknis</div>
+
+          <div class="skills" aria-live="polite">
+            <div class="skill" role="group" aria-label="HTML5">
+              <div class="skill-row"><div class="small">HTML5</div><div class="percent">90%</div></div>
+              <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="bar" data-target="90"></div>
+              </div>
+            </div>
+
+            <div class="skill" role="group" aria-label="CSS3">
+              <div class="skill-row"><div class="small">CSS3 (Flexbox & Grid)</div><div class="percent">85%</div></div>
+              <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="bar" data-target="85"></div>
+              </div>
+            </div>
+
+            <div class="skill" role="group" aria-label="JavaScript">
+              <div class="skill-row"><div class="small">JavaScript (ES6+)</div><div class="percent">70%</div></div>
+              <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="bar" data-target="70"></div>
+              </div>
+            </div>
+
+            <div class="skill" role="group" aria-label="Database">
+              <div class="skill-row"><div class="small">Database (SQL)</div><div class="percent">68%</div></div>
+              <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="bar" data-target="68"></div>
+              </div>
+            </div>
+
+            <div class="skill" role="group" aria-label="Frameworks">
+              <div class="skill-row"><div class="small">Bootstrap / Dasar React / Vue</div><div class="percent">60%</div></div>
+              <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="bar" data-target="60"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="section hidden" data-delay="320" aria-labelledby="projects-title">
+          <div id="projects-title" class="section-title"><div class="bar" aria-hidden="true"></div>Proyek Singkat</div>
+          <div class="projects">
+            <div class="project">
+              <div class="name">Portal UKM Kampus</div>
+              <div class="meta small">Front-end SPA (HTML/CSS/JS) menampilkan jadwal & berita UKM.</div>
+            </div>
+
+            <div class="project">
+              <div class="name">Aplikasi Catatan Mahasiswa</div>
+              <div class="meta small">CRUD menggunakan Firebase untuk manajemen catatan pribadi.</div>
+            </div>
+
+            <div class="project">
+              <div class="name">Event Komputama</div>
+              <div class="meta small">Mini-portal integrasi Google Calendar untuk event kampus.</div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating action buttons -->
+  <div class="fab" aria-hidden="false">
+    <a class="circle" id="downloadPdf" title="Unduh CV (PDF)" aria-label="Unduh CV (PDF)">
+      <!-- simple download icon (svg) -->
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 3v10" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8 11l4 4 4-4" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M21 21H3" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+    <a class="circle" id="contactToggle" title="Kirim Email" aria-label="Kirim Email" href="mailto:fikrifazzaldy@email.com">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M3 8.5v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M21 6l-9 7-9-7" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+
+  <script>
+    // Enhanced interactivity & animations
+    (function () {
+      // Utility: reveal elements with stagger using data-delay attr
+      const revealElems = Array.from(document.querySelectorAll('.section, .card, .avatar, .name'));
+      revealElems.forEach(el => el.classList.add('hidden'));
+
+      function revealAll() {
+        revealElems.forEach((el, i) => {
+          const base = parseInt(el.getAttribute('data-delay') || 80, 10);
+          const delay = base + i * 80;
+          setTimeout(() => {
+            el.classList.remove('hidden');
+            el.classList.add('visible');
+            // special: add revealed class to name for underline animation
+            if (el.classList && el.classList.contains('name')) {
+              el.classList.add('revealed');
+            }
+          }, delay);
+        });
+      }
+
+      // IntersectionObserver for skills progress bars
+      const skillsSection = document.getElementById('skills');
+      const bars = skillsSection ? skillsSection.querySelectorAll('.bar') : [];
+
+      function animateBar(bar) {
+        const target = parseInt(bar.getAttribute('data-target') || 0, 10);
+        // animate width
+        requestAnimationFrame(() => {
+          bar.style.width = target + '%';
+        });
+        // accessibility: update parent progress role
+        const prog = bar.closest('.progress');
+        if (prog) prog.setAttribute('aria-valuenow', String(target));
+      }
+
+      function observeSkills() {
+        if (!skillsSection) return;
+        if ('IntersectionObserver' in window) {
+          const obs = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                bars.forEach((b, idx) => setTimeout(() => animateBar(b), idx * 120));
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.25 });
+          obs.observe(skillsSection);
+        } else {
+          // fallback
+          bars.forEach(b => animateBar(b));
+        }
+      }
+
+      // Smooth reveal for the rest (on DOMContentLoaded)
+      document.addEventListener('DOMContentLoaded', () => {
+        revealAll();
+        observeSkills();
+      });
+
+      // Also animate name underline after reveal
+      const nameEl = document.querySelector('.name');
+      if (nameEl) {
+        nameEl.addEventListener('transitionend', () => {
+          const underline = document.querySelector('.name-underline');
+          if (underline) underline.style.opacity = 1;
+        });
+      }
+
+      // Download as PDF: simple approach - print to PDF via window.print
+      document.getElementById('downloadPdf').addEventListener('click', (e) => {
+        e.preventDefault();
+        // provide hint to user: use print dialog to save as PDF
+        window.print();
+      });
+
+      // Smooth internal link scroll
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', (e) => {
+          const targetId = a.getAttribute('href').slice(1);
+          const target = document.getElementById(targetId);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            // focus for accessibility
+            setTimeout(() => target.setAttribute('tabindex', '-1'), 400);
+            setTimeout(() => target.focus({ preventScroll: true }), 600);
+          }
+        });
+      });
+
+      // Micro-interaction: keyboard enter on FAB triggers download
+      document.getElementById('downloadPdf').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          window.print();
+        }
+      });
+
+      // Improve experience if skills already in viewport on load
+      window.addEventListener('load', () => {
+        if (skillsSection) {
+          const rect = skillsSection.getBoundingClientRect();
+          if (rect.top < (window.innerHeight || document.documentElement.clientHeight)) {
+            bars.forEach((b, idx) => setTimeout(() => animateBar(b), idx * 120));
+          }
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>
